@@ -71,8 +71,8 @@ Institutional token settlement platforms such as JPM Coin and Kinexys show why p
 ## Quick Start
 
 ```bash
-git clone https://github.com/yourusername/chainsettle.git
-cd chainsettle
+git clone https://github.com/aditya-ravi11/ChainSettle.git
+cd ChainSettle
 cp .env.example .env
 chmod +x network.sh backend/gradlew chaincode/gradlew
 ./network.sh up
@@ -98,15 +98,9 @@ Swagger is available at [http://localhost:8080/swagger-ui.html](http://localhost
 | Analytics | `GET /api/v1/analytics/summary`, `GET /api/v1/analytics/balances` |
 | Network | `GET /api/v1/network/health`, `GET /api/v1/network/channel` |
 
-## Dashboard Screenshots
+## Dashboard
 
-Live screenshots are intended to be captured after the first successful end-to-end run and stored under `docs/images/generated/`. This environment generated the dashboard implementation, but did not yet produce runtime screenshots.
-<!-- TODO: Add dashboard screenshot after runtime pass -->
-
-Recommended captures after startup:
-
-- `docs/images/generated/dashboard-live-feed.png`
-- `docs/images/generated/dashboard-analytics.png`
+Once the stack is running, the dashboard at [http://localhost:3000](http://localhost:3000) shows a live transaction feed, account balances, settlement volume over time and an activity heatmap. The backend pushes updates to it over STOMP/WebSocket, and the transaction simulator keeps it supplied with transfer and DvP traffic.
 
 ## Testing
 
@@ -152,9 +146,3 @@ chainsettle/
 - Regulatory reporting workflows for MiFID II and Dodd-Frank style outputs
 - Post-quantum channel and key management experiments
 - Live FX rate integration for cross-currency settlement scenarios
-
-## Resume Bullets
-
-- Engineered a permissioned blockchain settlement platform on Hyperledger Fabric simulating institutional tokenized deposit transfers and atomic DvP settlement across a 3-organization network.
-- Built a Java Spring Boot API with Fabric Gateway integration, WebSocket event streaming, and PostgreSQL analytics persistence for high-volume simulated settlements.
-- Delivered a FINOS Perspective.js monitoring dashboard with live transaction feeds, balance tracking, and inter-institution flow visualization.
